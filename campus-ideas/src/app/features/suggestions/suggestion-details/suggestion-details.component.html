@@ -1,0 +1,18 @@
+<section class="container mt-4" *ngIf="suggestion; else notFound">
+	<h2>Details Suggestion</h2>
+	<h5>{{ suggestion.title }}</h5>
+	<p>{{ suggestion.description }}</p>
+	<p><strong>Categorie:</strong> {{ suggestion.category }}</p>
+	<p><strong>Date:</strong> {{ suggestion.date | date: 'yyyy-MM-dd' }}</p>
+	<p><strong>Statut:</strong> {{ suggestion.status }}</p>
+	<p><strong>Likes:</strong> {{ suggestion.nbLikes }}</p>
+
+	<a routerLink="/suggestions">Back to list</a>
+</section>
+
+<ng-template #notFound>
+	<section class="container mt-4">
+		<p>Suggestion introuvable.</p>
+		<a routerLink="/suggestions">Back to list</a>
+	</section>
+</ng-template>

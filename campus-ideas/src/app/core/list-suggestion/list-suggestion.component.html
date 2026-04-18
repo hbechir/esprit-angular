@@ -1,0 +1,41 @@
+<section class="container mt-4">
+	<h2>Liste des suggestions</h2>
+
+	<div class="mb-3">
+		<input
+			type="text"
+			class="form-control"
+			placeholder="Rechercher par titre ou categorie"
+			[(ngModel)]="searchTerm"
+		/>
+	</div>
+
+	<div class="list-group" *ngIf="filteredSuggestions.length > 0; else noSuggestions">
+		<article class="list-group-item mb-2" *ngFor="let suggestion of filteredSuggestions">
+			<h5>{{ suggestion.title }}</h5>
+			<p class="mb-1">{{ suggestion.description }}</p>
+			<small class="d-block">Categorie: {{ suggestion.category }}</small>
+			<small class="d-block">Date: {{ suggestion.date | date: 'yyyy-MM-dd' }}</small>
+			<small class="d-block">Statut: {{ suggestion.status }}</small>
+			<small class="d-block mb-2">Likes: {{ suggestion.nbLikes }}</small>
+
+			<div *ngIf="suggestion.status !== 'refusee'">
+				<button class="btn btn-sm btn-primary me-2" (click)="likeSuggestion(suggestion)">Like</button>
+				<button class="btn btn-sm btn-outline-secondary" (click)="addToFavorites(suggestion)">
+					Ajouter aux favoris
+				</button>
+			</div>
+		</article>
+	</div>
+
+	<ng-template #noSuggestions>
+		<p>Aucune suggestion trouvee.</p>
+	</ng-template>
+
+	<section class="mt-4" *ngIf="favoriteSuggestions.length > 0">
+		<h4>Favoris</h4>
+		<ul>
+			<li *ngFor="let favorite of favoriteSuggestions">{{ favorite.title }}</li>
+		</ul>
+	</section>
+</section>
